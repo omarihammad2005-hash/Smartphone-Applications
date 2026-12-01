@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+ 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+<title>تطبيقات الهواتف الذكية</title>
+ 
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+ 
+<style>
+ 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+scroll-behavior:smooth;
+}
+ 
+body{
+background:#f4f7fc;
+color:#222;
+line-height:1.9;
+}
+ 
+header{
+background:linear-gradient(135deg,#2563eb,#0f172a);
+color:white;
+text-align:center;
+padding:90px 20px;
+}
+ 
+header h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+ 
+header p{
+font-size:1.1rem;
+max-width:800px;
+margin:auto;
+}
+ 
+nav{
+position:sticky;
+top:0;
+background:white;
+padding:15px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.12);
+z-index:1000;
+}
+ 
+nav a{
+text-decoration:none;
+background:#2563eb;
+color:white;
+padding:10px 18px;
+border-radius:10px;
+font-weight:bold;
+transition:0.3s;
+}
+ 
+nav a:hover{
+background:#1d4ed8;
+transform:translateY(-2px);
+}
+ 
+section{
+max-width:1100px;
+margin:auto;
+padding:70px 20px;
+}
+ 
+.section-title{
+text-align:center;
+font-size:2.2rem;
+color:#1e3a8a;
+margin-bottom:30px;
+}
+ 
+.card{
+background:white;
+padding:30px;
+border-radius:18px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+margin-bottom:20px;
+}
+ 
+.card p{
+font-size:1.1rem;
+}
+ 
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+ 
+.feature{
+background:white;
+padding:25px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+ 
+.feature h3{
+color:#2563eb;
+margin-bottom:10px;
+}
+ 
+.highlight{
+color:#2563eb;
+font-weight:bold;
+}
+ 
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+overflow:hidden;
+border-radius:15px;
+}
+ 
+table th{
+background:#2563eb;
+color:white;
+padding:15px;
+}
+ 
+table td{
+padding:15px;
+text-align:center;
+background:white;
+border:1px solid #eee;
+}
+ 
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 20px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:10px;
+}
+ 
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:50px;
+}
+ 
+</style>
+</head>
+ 
+<body>
+ 
+<header>
+ 
+<h1>📱 تطبيقات الهواتف الذكية</h1>
+ 
+<p>
+الدرس الثاني | تطوير التطبيقات الذكية باستخدام App Inventor
+دون الحاجة إلى كتابة أكواد برمجية معقدة
+</p>
+ 
+</header>
+ 
+<nav>
+ 
+<a href="#intro">مقدمة</a>
+<a href="#nocode">بدون كود</a>
+<a href="#comparison">مقارنة</a>
+<a href="#appinventor">App Inventor</a>
+<a href="#designer">Designer</a>
+<a href="#blocks">Blocks</a>
+<a href="#project">المشروع العملي</a>
+<a href="#quiz">اختبار</a>
+ 
+</nav>
+ 
+<section id="intro">
+ 
+<h2 class="section-title">
+ما هي تطبيقات الهواتف الذكية؟
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+تطبيقات الهواتف الذكية هي برامج يتم تثبيتها على الهواتف المحمولة
+لأداء وظائف محددة تساعد المستخدم في حياته اليومية.
+ 
+</p>
+ 
+<br>
+ 
+<ul>
+ 
+<li>واتساب للتواصل.</li>
+<li>يوتيوب لمشاهدة الفيديوهات.</li>
+<li>خرائط جوجل للتنقل.</li>
+<li>تلغرام للمراسلات.</li>
+ 
+</ul>
+ 
+</div>
+ 
+<div class="grid">
+ 
+<div class="feature">
+<h3>سهولة الاستخدام</h3>
+<p>تنفذ المهام بسرعة وفعالية.</p>
+</div>
+ 
+<div class="feature">
+<h3>التواصل</h3>
+<p>تساعد على التواصل مع الآخرين.</p>
+</div>
+ 
+<div class="feature">
+<h3>التعليم</h3>
+<p>توفر الوصول إلى مصادر التعلم.</p>
+</div>
+ 
+<div class="feature">
+<h3>الإنتاجية</h3>
+<p>تنظم الأعمال والمهام اليومية.</p>
+</div>
+ 
+</div>
+ 
+</section>
+ 
+<section id="nocode">
+ 
+<h2 class="section-title">
+ 
+تطوير التطبيقات الذكية دون كتابة كود برمجي
+ 
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+في الماضي كان إنشاء تطبيقات الهواتف الذكية يتطلب تعلم لغات برمجة
+معقدة مثل Java و Kotlin.
+ 
+</p>
+ 
+<br>
+ 
+<p>
+ 
+أما اليوم فقد ظهرت منصات حديثة تسمح للمستخدمين بإنشاء التطبيقات
+باستخدام السحب والإفلات واللبنات البرمجية الجاهزة دون كتابة
+أكواد برمجية طويلة.
+ 
+</p>
+ 
+<br>
+ 
+<p>
+ 
+ومن أشهر هذه المنصات:
+ 
+<span class="highlight">
+MIT App Inventor
+</span>
+ 
+</p>
+ 
+</div>
+ 
+</section>
+<section id="comparison">
+ 
+<h2 class="section-title">
+مقارنة بين Scratch و App Inventor
+</h2>
+ 
+<div class="card">
+ 
+<table>
+ 
+<tr>
+<th>Scratch</th>
+<th>App Inventor</th>
+</tr>
+ 
+<tr>
+<td>تصميم ألعاب وقصص تفاعلية</td>
+<td>تصميم تطبيقات للهواتف الذكية</td>
+</tr>
+ 
+<tr>
+<td>يعمل على الحاسوب</td>
+<td>موجه للهواتف الذكية</td>
+</tr>
+ 
+<tr>
+<td>للتعلم والبرمجة التعليمية</td>
+<td>لتطوير تطبيقات حقيقية</td>
+</tr>
+ 
+<tr>
+<td>يعتمد على اللبنات البرمجية</td>
+<td>يعتمد على اللبنات البرمجية</td>
+</tr>
+ 
+</table>
+ 
+</div>
+ 
+</section>
+ 
+<section id="appinventor">
+ 
+<h2 class="section-title">
+برنامج App Inventor
+</h2>
+ 
+<div class="grid">
+ 
+<div class="feature">
+<h3>مجاني</h3>
+<p>يمكن استخدامه دون دفع أي رسوم.</p>
+</div>
+ 
+<div class="feature">
+<h3>سهل الاستخدام</h3>
+<p>مناسب للمبتدئين والطلاب.</p>
+</div>
+ 
+<div class="feature">
+<h3>سحب وإفلات</h3>
+<p>إنشاء التطبيقات بسهولة باستخدام العناصر الجاهزة.</p>
+</div>
+ 
+<div class="feature">
+<h3>برمجة مرئية</h3>
+<p>بواسطة Blocks بدل كتابة الأكواد النصية.</p>
+</div>
+ 
+</div>
+ 
+</section>
+ 
+<section id="designer">
+ 
+<h2 class="section-title">
+واجهة التصميم Designer
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+تُستخدم واجهة Designer لتصميم شكل التطبيق وإضافة العناصر المختلفة إليه.
+ 
+</p>
+ 
+<br>
+ 
+<ul>
+ 
+<li><b>Palette :</b> مكتبة الأدوات والعناصر.</li>
+ 
+<li><b>Viewer :</b> شاشة المعاينة.</li>
+ 
+<li><b>Components :</b> قائمة العناصر المستخدمة.</li>
+ 
+<li><b>Properties :</b> خصائص العنصر المختار.</li>
+ 
+</ul>
+ 
+<br>
+ 
+<p>
+ 
+من خلال Designer يمكننا إضافة الصور والنصوص والأزرار
+وتنسيق التطبيق كما نريد.
+ 
+</p>
+ 
+</div>
+ 
+</section>
+ 
+<section id="blocks">
+ 
+<h2 class="section-title">
+واجهة البرمجة Blocks
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+تستخدم واجهة Blocks لبرمجة سلوك التطبيق وتحديد ما يجب أن يحدث
+عند تفاعل المستخدم مع عناصر التطبيق.
+ 
+</p>
+ 
+<br>
+ 
+<p>
+ 
+مثال:
+ 
+</p>
+ 
+<br>
+ 
+<div style="text-align:center;font-size:24px">
+ 
+🔘 الضغط على الزر
+ 
+<br>
+ 
+⬇
+ 
+<br>
+ 
+🖼️ إظهار الصورة
+ 
+</div>
+ 
+<br>
+ 
+<button onclick="showExample()">
+اضغط لمشاهدة مثال
+</button>
+ 
+<br><br>
+ 
+<div id="exampleBox"
+style="
+display:none;
+background:#dbeafe;
+padding:20px;
+border-radius:15px;
+font-size:20px;
+">
+ 
+✅ تم إظهار الصورة بنجاح
+ 
+</div>
+ 
+</div>
+ 
+</section>
+ 
+<section id="project">
+ 
+<h2 class="section-title">
+المشروع العملي
+</h2>
+ 
+<div class="card">
+ 
+<h3>
+المدن الفلسطينية وأهم الآثار فيها
+</h3>
+ 
+<br>
+ 
+<p>
+ 
+في هذا المشروع يتم إنشاء تطبيق يعرض المدن الفلسطينية
+ومعلومات وصورًا عنها.
+ 
+</p>
+ 
+<br>
+ 
+<ul>
+ 
+<li>إضافة خريطة فلسطين.</li>
+ 
+<li>وضع نقاط للمدن.</li>
+ 
+<li>إظهار صورة المدينة عند الضغط عليها.</li>
+ 
+<li>إخفاء الصورة عند عدم الحاجة إليها.</li>
+ 
+</ul>
+ 
+<br>
+ 
+<h3>العناصر المستخدمة</h3>
+ 
+<br>
+ 
+<ul>
+ 
+<li>Canvas</li>
+ 
+<li>Ball</li>
+ 
+<li>ImageSprite</li>
+ 
+<li>Blocks</li>
+ 
+</ul>
+ 
+</div>
+ 
+</section>
+ 
+<section>
+ 
+<h2 class="section-title">
+مصطلحات مهمة
+</h2>
+ 
+<div class="grid">
+ 
+<div class="feature">
+<h3>Canvas</h3>
+<p>مساحة تستخدم للرسم وعرض العناصر.</p>
+</div>
+ 
+<div class="feature">
+<h3>Ball</h3>
+<p>كرة يمكن التحكم بحركتها داخل التطبيق.</p>
+</div>
+ 
+<div class="feature">
+<h3>ImageSprite</h3>
+<p>صورة يمكن تحريكها أو التحكم بها.</p>
+</div>
+ 
+<div class="feature">
+<h3>Initialize</h3>
+<p>حدث يبدأ عند تشغيل التطبيق.</p>
+</div>
+ 
+</div>
+ 
+</section>
+ 
+<section id="quiz">
+ 
+<h2 class="section-title">
+اختبر نفسك
+</h2>
+ 
+<div class="card">
+ 
+<h3>
+ما وظيفة واجهة Designer؟
+</h3>
+ 
+<br>
+ 
+<button onclick="correct()">
+تصميم واجهة التطبيق
+</button>
+ 
+<button onclick="wrong()">
+كتابة البرامج النصية
+</button>
+ 
+<button onclick="wrong()">
+إدارة الإنترنت
+</button>
+ 
+<br><br>
+ 
+<div id="result"></div>
+ 
+</div>
+ 
+</section>
+ 
+<footer>
+ 
+<p>
+إعداد درس تطبيقات الهواتف الذكية
+</p>
+ 
+<p>
+باستخدام MIT App Inventor
+</p>
+ 
+</footer>
+ 
+<script>
+ 
+function showExample(){
+ 
+document.getElementById("exampleBox").style.display="block";
+ 
+}
+ 
+function correct(){
+ 
+document.getElementById("result").innerHTML=
+"✅ إجابة صحيحة";
+ 
+document.getElementById("result").style.color="green";
+ 
+}
+ 
+function wrong(){
+ 
+document.getElementById("result").innerHTML=
+"❌ حاول مرة أخرى";
+ 
+document.getElementById("result").style.color="red";
+ 
+}
+ 
+</script>
+ 
+</body>
+</html>
