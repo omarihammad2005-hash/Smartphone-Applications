@@ -1,629 +1,463 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
- 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
-<title>تطبيقات الهواتف الذكية</title>
- 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
- 
+<title>تطبيقات الهواتف الذكية | MIT App Inventor</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
- 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Cairo',sans-serif;
-scroll-behavior:smooth;
-}
- 
-body{
-background:#f4f7fc;
-color:#222;
-line-height:1.9;
-}
- 
-header{
-background:linear-gradient(135deg,#2563eb,#0f172a);
-color:white;
-text-align:center;
-padding:90px 20px;
-}
- 
-header h1{
-font-size:3rem;
-margin-bottom:15px;
-}
- 
-header p{
-font-size:1.1rem;
-max-width:800px;
-margin:auto;
-}
- 
-nav{
-position:sticky;
-top:0;
-background:white;
-padding:15px;
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:10px;
-box-shadow:0 2px 10px rgba(0,0,0,.12);
-z-index:1000;
-}
- 
-nav a{
-text-decoration:none;
-background:#2563eb;
-color:white;
-padding:10px 18px;
-border-radius:10px;
-font-weight:bold;
-transition:0.3s;
-}
- 
-nav a:hover{
-background:#1d4ed8;
-transform:translateY(-2px);
-}
- 
-section{
-max-width:1100px;
-margin:auto;
-padding:70px 20px;
-}
- 
-.section-title{
-text-align:center;
-font-size:2.2rem;
-color:#1e3a8a;
-margin-bottom:30px;
-}
- 
-.card{
-background:white;
-padding:30px;
-border-radius:18px;
-box-shadow:0 5px 15px rgba(0,0,0,.08);
-margin-bottom:20px;
-}
- 
-.card p{
-font-size:1.1rem;
-}
- 
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
- 
-.feature{
-background:white;
-padding:25px;
-border-radius:18px;
-text-align:center;
-box-shadow:0 4px 12px rgba(0,0,0,.08);
-}
- 
-.feature h3{
-color:#2563eb;
-margin-bottom:10px;
-}
- 
-.highlight{
-color:#2563eb;
-font-weight:bold;
-}
- 
-table{
-width:100%;
-border-collapse:collapse;
-margin-top:20px;
-overflow:hidden;
-border-radius:15px;
-}
- 
-table th{
-background:#2563eb;
-color:white;
-padding:15px;
-}
- 
-table td{
-padding:15px;
-text-align:center;
-background:white;
-border:1px solid #eee;
-}
- 
-.btn{
-display:inline-block;
-margin-top:20px;
-padding:12px 20px;
-background:#2563eb;
-color:white;
-text-decoration:none;
-border-radius:10px;
-}
- 
-footer{
-background:#0f172a;
-color:white;
-text-align:center;
-padding:30px;
-margin-top:50px;
-}
- 
+  :root {
+    --primary: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --accent: #06b6d4;
+    --dark-bg: #0b1120;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-light: #f8fafc;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* الهيدر الفخم */
+  header {
+    background: radial-gradient(circle at top right, #1e3a8a, #0f172a 60%, #020617);
+    color: white;
+    text-align: center;
+    padding: 110px 20px 90px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%);
+    top: -100px;
+    left: -100px;
+    border-radius: 50%;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    color: #93c5fd;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  header h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    margin-bottom: 18px;
+    background: linear-gradient(to left, #ffffff, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  header p {
+    font-size: 1.15rem;
+    max-width: 750px;
+    margin: auto;
+    color: #cbd5e1;
+  }
+
+  /* شريط التنقل الزجاجي */
+  nav {
+    position: sticky;
+    top: 15px;
+    max-width: 1050px;
+    margin: -30px auto 20px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 12px 20px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    z-index: 1000;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+
+  /* الأقسام */
+  section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 20px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 45px;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+  }
+
+  .section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 25%;
+    width: 50%;
+    height: 4px;
+    background: linear-gradient(to left, var(--primary), var(--accent));
+    border-radius: 4px;
+  }
+
+  /* البطاقات */
+  .card {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+  }
+
+  .card p {
+    font-size: 1.1rem;
+    color: #334155;
+  }
+
+  /* القوائم الأنيقة */
+  .styled-list {
+    list-style: none;
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .styled-list li {
+    background: #f1f5f9;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: 4px solid var(--primary);
+  }
+
+  /* الشبكة */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+  }
+
+  .feature {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+  }
+
+  .feature:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 30px rgba(37, 99, 235, 0.12);
+  }
+
+  .feature .icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: inline-block;
+  }
+
+  .feature h3 {
+    color: #0f172a;
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+
+  .feature p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  .highlight {
+    background: linear-gradient(120deg, #dbeafe 0%, #e0f2fe 100%);
+    color: var(--primary-dark);
+    padding: 3px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+  }
+
+  /* الجدول الفخم */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
+
+  table th {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 18px;
+    font-size: 1.15rem;
+  }
+
+  table td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  table tr:hover td {
+    background-color: #f8fafc;
+  }
+
+  /* الأزرار العصرية */
+  .btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 13px 26px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    margin: 6px;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+  }
+
+  .btn-outline {
+    background: white;
+    color: var(--text-main);
+    border: 2px solid #cbd5e1;
+    box-shadow: none;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #eff6ff;
+  }
+
+  /* محاكاة البلوكات */
+  .block-flow {
+    background: #0f172a;
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .block-step {
+    display: inline-block;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .arrow-down {
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+
+  #exampleBox {
+    display: none;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1px solid #10b981;
+    color: #065f46;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 20px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+  }
+
+  /* قسم المشروع */
+  .project-box {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    border-radius: 26px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+  }
+
+  .project-box h3 {
+    color: #38bdf8;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+  }
+
+  .project-box p {
+    color: #cbd5e1;
+  }
+
+  .project-box .styled-list li {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border-right-color: #38bdf8;
+  }
+
+  /* نتيجة الاختبار */
+  #result {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 15px;
+    border-radius: 12px;
+    display: none;
+  }
+
+  footer {
+    background: #020617;
+    color: #94a3b8;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+    border-top: 1px solid #1e293b;
+  }
+
+  footer strong {
+    color: white;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 </style>
 </head>
- 
 <body>
- 
+
 <header>
- 
-<h1>📱 تطبيقات الهواتف الذكية</h1>
- 
-<p>
-الدرس الثاني | تطوير التطبيقات الذكية باستخدام App Inventor
-دون الحاجة إلى كتابة أكواد برمجية معقدة
-</p>
- 
+  <span class="badge">الدرس الثاني • البرمجة وتطوير التطبيقات</span>
+  <h1>📱 تطبيقات الهواتف الذكية</h1>
+  <p>
+    دليلك التفاعلي لتطوير التطبيقات الذكية باستخدام منصة <strong>MIT App Inventor</strong> دون الحاجة إلى كتابة أكواد برمجية معقدة.
+  </p>
 </header>
- 
+
 <nav>
- 
-<a href="#intro">مقدمة</a>
-<a href="#nocode">بدون كود</a>
-<a href="#comparison">مقارنة</a>
-<a href="#appinventor">App Inventor</a>
-<a href="#designer">Designer</a>
-<a href="#blocks">Blocks</a>
-<a href="#project">المشروع العملي</a>
-<a href="#quiz">اختبار</a>
- 
+  <a href="#intro">مقدمة</a>
+  <a href="#nocode">بدون كود</a>
+  <a href="#comparison">مقارنة</a>
+  <a href="#appinventor">App Inventor</a>
+  <a href="#designer">Designer</a>
+  <a href="#blocks">Blocks</a>
+  <a href="#project">المشروع العملي</a>
+  <a href="#quiz">اختبر نفسك</a>
 </nav>
- 
+
 <section id="intro">
- 
-<h2 class="section-title">
-ما هي تطبيقات الهواتف الذكية؟
-</h2>
- 
-<div class="card">
- 
-<p>
- 
-تطبيقات الهواتف الذكية هي برامج يتم تثبيتها على الهواتف المحمولة
-لأداء وظائف محددة تساعد المستخدم في حياته اليومية.
- 
-</p>
- 
-<br>
- 
-<ul>
- 
-<li>واتساب للتواصل.</li>
-<li>يوتيوب لمشاهدة الفيديوهات.</li>
-<li>خرائط جوجل للتنقل.</li>
-<li>تلغرام للمراسلات.</li>
- 
-</ul>
- 
-</div>
- 
-<div class="grid">
- 
-<div class="feature">
-<h3>سهولة الاستخدام</h3>
-<p>تنفذ المهام بسرعة وفعالية.</p>
-</div>
- 
-<div class="feature">
-<h3>التواصل</h3>
-<p>تساعد على التواصل مع الآخرين.</p>
-</div>
- 
-<div class="feature">
-<h3>التعليم</h3>
-<p>توفر الوصول إلى مصادر التعلم.</p>
-</div>
- 
-<div class="feature">
-<h3>الإنتاجية</h3>
-<p>تنظم الأعمال والمهام اليومية.</p>
-</div>
- 
-</div>
- 
+  <div class="section-header">
+    <h2 class="section-title">ما هي تطبيقات الهواتف الذكية؟</h2>
+  </div>
+  <div class="card">
+    <p>
+      تطبيقات الهواتف الذكية هي برامج يتم تثبيتها على الهواتف المحمولة لأداء وظائف محددة تساعد المستخدم في حياته اليومية، ومن أبرز الأمثلة عليها:
+    </p>
+    <ul class="styled-list">
+      <li>💬 واتساب للتواصل الفوري</li>
+      <li>▶️ يوتيوب لمشاهدة الفيديوهات</li>
+      <li>🗺️ خرائط جوجل للتنقل</li>
+      <li>✈️ تلغرام للمراسلات السريعة</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="feature">
+      <span class="icon">⚡</span>
+      <h3>سهولة الاستخدام</h3>
+      <p>تنفذ المهام اليومية بسرعة وفعالية عالية.</p>
+    </div>
+    <div class="feature">
+      <span class="icon">🌐</span>
+      <h3>التواصل</h3>
+      <p>تساعد على التواصل المستمر مع الآخرين حول العالم.</p>
+    </div>
+    <div class="feature">
+      <span class="icon">🎓</span>
+      <h3>التعليم</h3>
+      <p>توفر الوصول السهل إلى مختلف مصادر التعلم.</p>
+    </div>
+    <div class="feature">
+      <span class="icon">📊</span>
+      <h3>الإنتاجية</h3>
+      <p>تنظم الأعمال والمهام اليومية باحترافية.</p>
+    </div>
+  </div>
 </section>
- 
-<section id="nocode">
- 
-<h2 class="section-title">
- 
-تطوير التطبيقات الذكية دون كتابة كود برمجي
- 
-</h2>
- 
-<div class="card">
- 
-<p>
- 
-في الماضي كان إنشاء تطبيقات الهواتف الذكية يتطلب تعلم لغات برمجة
-معقدة مثل Java و Kotlin.
- 
-</p>
- 
-<br>
- 
-<p>
- 
-أما اليوم فقد ظهرت منصات حديثة تسمح للمستخدمين بإنشاء التطبيقات
-باستخدام السحب والإفلات واللبنات البرمجية الجاهزة دون كتابة
-أكواد برمجية طويلة.
- 
-</p>
- 
-<br>
- 
-<p>
- 
-ومن أشهر هذه المنصات:
- 
-<span class="highlight">
-MIT App Inventor
-</span>
- 
-</p>
- 
-</div>
- 
-</section>
-<section id="comparison">
- 
-<h2 class="section-title">
-مقارنة بين Scratch و App Inventor
-</h2>
- 
-<div class="card">
- 
-<table>
- 
-<tr>
-<th>Scratch</th>
-<th>App Inventor</th>
-</tr>
- 
-<tr>
-<td>تصميم ألعاب وقصص تفاعلية</td>
-<td>تصميم تطبيقات للهواتف الذكية</td>
-</tr>
- 
-<tr>
-<td>يعمل على الحاسوب</td>
-<td>موجه للهواتف الذكية</td>
-</tr>
- 
-<tr>
-<td>للتعلم والبرمجة التعليمية</td>
-<td>لتطوير تطبيقات حقيقية</td>
-</tr>
- 
-<tr>
-<td>يعتمد على اللبنات البرمجية</td>
-<td>يعتمد على اللبنات البرمجية</td>
-</tr>
- 
-</table>
- 
-</div>
- 
-</section>
- 
-<section id="appinventor">
- 
-<h2 class="section-title">
-برنامج App Inventor
-</h2>
- 
-<div class="grid">
- 
-<div class="feature">
-<h3>مجاني</h3>
-<p>يمكن استخدامه دون دفع أي رسوم.</p>
-</div>
- 
-<div class="feature">
-<h3>سهل الاستخدام</h3>
-<p>مناسب للمبتدئين والطلاب.</p>
-</div>
- 
-<div class="feature">
-<h3>سحب وإفلات</h3>
-<p>إنشاء التطبيقات بسهولة باستخدام العناصر الجاهزة.</p>
-</div>
- 
-<div class="feature">
-<h3>برمجة مرئية</h3>
-<p>بواسطة Blocks بدل كتابة الأكواد النصية.</p>
-</div>
- 
-</div>
- 
-</section>
- 
-<section id="designer">
- 
-<h2 class="section-title">
-واجهة التصميم Designer
-</h2>
- 
-<div class="card">
- 
-<p>
- 
-تُستخدم واجهة Designer لتصميم شكل التطبيق وإضافة العناصر المختلفة إليه.
- 
-</p>
- 
-<br>
- 
-<ul>
- 
-<li><b>Palette :</b> مكتبة الأدوات والعناصر.</li>
- 
-<li><b>Viewer :</b> شاشة المعاينة.</li>
- 
-<li><b>Components :</b> قائمة العناصر المستخدمة.</li>
- 
-<li><b>Properties :</b> خصائص العنصر المختار.</li>
- 
-</ul>
- 
-<br>
- 
-<p>
- 
-من خلال Designer يمكننا إضافة الصور والنصوص والأزرار
-وتنسيق التطبيق كما نريد.
- 
-</p>
- 
-</div>
- 
-</section>
- 
-<section id="blocks">
- 
-<h2 class="section-title">
-واجهة البرمجة Blocks
-</h2>
- 
-<div class="card">
- 
-<p>
- 
-تستخدم واجهة Blocks لبرمجة سلوك التطبيق وتحديد ما يجب أن يحدث
-عند تفاعل المستخدم مع عناصر التطبيق.
- 
-</p>
- 
-<br>
- 
-<p>
- 
-مثال:
- 
-</p>
- 
-<br>
- 
-<div style="text-align:center;font-size:24px">
- 
-🔘 الضغط على الزر
- 
-<br>
- 
-⬇
- 
-<br>
- 
-🖼️ إظهار الصورة
- 
-</div>
- 
-<br>
- 
-<button onclick="showExample()">
-اضغط لمشاهدة مثال
-</button>
- 
-<br><br>
- 
-<div id="exampleBox"
-style="
-display:none;
-background:#dbeafe;
-padding:20px;
-border-radius:15px;
-font-size:20px;
-">
- 
-✅ تم إظهار الصورة بنجاح
- 
-</div>
- 
-</div>
- 
-</section>
- 
-<section id="project">
- 
-<h2 class="section-title">
-المشروع العملي
-</h2>
- 
-<div class="card">
- 
-<h3>
-المدن الفلسطينية وأهم الآثار فيها
-</h3>
- 
-<br>
- 
-<p>
- 
-في هذا المشروع يتم إنشاء تطبيق يعرض المدن الفلسطينية
-ومعلومات وصورًا عنها.
- 
-</p>
- 
-<br>
- 
-<ul>
- 
-<li>إضافة خريطة فلسطين.</li>
- 
-<li>وضع نقاط للمدن.</li>
- 
-<li>إظهار صورة المدينة عند الضغط عليها.</li>
- 
-<li>إخفاء الصورة عند عدم الحاجة إليها.</li>
- 
-</ul>
- 
-<br>
- 
-<h3>العناصر المستخدمة</h3>
- 
-<br>
- 
-<ul>
- 
-<li>Canvas</li>
- 
-<li>Ball</li>
- 
-<li>ImageSprite</li>
- 
-<li>Blocks</li>
- 
-</ul>
- 
-</div>
- 
-</section>
- 
-<section>
- 
-<h2 class="section-title">
-مصطلحات مهمة
-</h2>
- 
-<div class="grid">
- 
-<div class="feature">
-<h3>Canvas</h3>
-<p>مساحة تستخدم للرسم وعرض العناصر.</p>
-</div>
- 
-<div class="feature">
-<h3>Ball</h3>
-<p>كرة يمكن التحكم بحركتها داخل التطبيق.</p>
-</div>
- 
-<div class="feature">
-<h3>ImageSprite</h3>
-<p>صورة يمكن تحريكها أو التحكم بها.</p>
-</div>
- 
-<div class="feature">
-<h3>Initialize</h3>
-<p>حدث يبدأ عند تشغيل التطبيق.</p>
-</div>
- 
-</div>
- 
-</section>
- 
-<section id="quiz">
- 
-<h2 class="section-title">
-اختبر نفسك
-</h2>
- 
-<div class="card">
- 
-<h3>
-ما وظيفة واجهة Designer؟
-</h3>
- 
-<br>
- 
-<button onclick="correct()">
-تصميم واجهة التطبيق
-</button>
- 
-<button onclick="wrong()">
-كتابة البرامج النصية
-</button>
- 
-<button onclick="wrong()">
-إدارة الإنترنت
-</button>
- 
-<br><br>
- 
-<div id="result"></div>
- 
-</div>
- 
-</section>
- 
-<footer>
- 
-<p>
-إعداد درس تطبيقات الهواتف الذكية
-</p>
- 
-<p>
-باستخدام MIT App Inventor
-</p>
- 
-</footer>
- 
-<script>
- 
-function showExample(){
- 
-document.getElementById("exampleBox").style.display="block";
- 
-}
- 
-function correct(){
- 
-document.getElementById("result").innerHTML=
-"✅ إجابة صحيحة";
- 
-document.getElementById("result").style.color="green";
- 
-}
- 
-function wrong(){
- 
-document.getElementById("result").innerHTML=
-"❌ حاول مرة أخرى";
- 
-document.getElementById("result").style.color="red";
- 
-}
- 
-</script>
- 
-</body>
-</html>
+
