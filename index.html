@@ -1,916 +1,661 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+ 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تطبيقات الهواتف الذكية | MIT App Inventor</title>
-<link href="https://googleapis.com" rel="stylesheet">
+ 
+<title>تطبيقات الهواتف الذكية</title>
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+ 
 <style>
-  :root {
-    --primary: #3b82f6;
-    --primary-dark: #1d4ed8;
-    --accent: #06b6d4;
-    --card-bg: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --bg-light: #f8fafc;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Cairo', sans-serif;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background-color: var(--bg-light);
-    color: var(--text-main);
-    line-height: 1.8;
-    overflow-x: hidden;
-  }
-
-  header {
-    background: radial-gradient(circle at top right, #1e3a8a, #0f172a 60%, #020617);
-    color: white;
-    text-align: center;
-    padding: 110px 20px 90px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  header::before {
-    content: "";
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%);
-    top: -100px;
-    left: -100px;
-    border-radius: 50%;
-  }
-
-  .badge {
-    display: inline-block;
-    background: rgba(59, 130, 246, 0.2);
-    border: 1px solid rgba(59, 130, 246, 0.5);
-    color: #93c5fd;
-    padding: 6px 18px;
-    border-radius: 50px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    backdrop-filter: blur(10px);
-  }
-
-  header h1 {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    font-weight: 900;
-    margin-bottom: 18px;
-    background: linear-gradient(to left, #ffffff, #93c5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  header p {
-    font-size: 1.15rem;
-    max-width: 750px;
-    margin: auto;
-    color: #cbd5e1;
-  }
-
-  nav {
-    position: sticky;
-    top: 15px;
-    max-width: 1050px;
-    margin: -30px auto 20px;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    padding: 12px 20px;
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    z-index: 1000;
-  }
-
-  nav a {
-    text-decoration: none;
-    color: var(--text-main);
-    padding: 8px 16px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-  }
-
-  nav a:hover {
-    background: var(--primary);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-  }
-
-  section {
-    max-width: 1100px;
-    margin: auto;
-    padding: 75px 20px;
-    scroll-margin-top: 85px;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 45px;
-  }
-
-  .section-title {
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: #0f172a;
-    position: relative;
-    display: inline-block;
-    padding-bottom: 12px;
-  }
-
-  .section-title::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    right: 25%;
-    width: 50%;
-    height: 4px;
-    background: linear-gradient(to left, var(--primary), var(--accent));
-    border-radius: 4px;
-  }
-
-  .card {
-    background: var(--card-bg);
-    padding: 35px;
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-    border: 1px solid #e2e8f0;
-    margin-bottom: 25px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .card:hover {
-    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-  }
-
-  .card p {
-    font-size: 1.1rem;
-    color: #334155;
-  }
-
-  .styled-list {
-    list-style: none;
-    margin-top: 15px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-  }
-
-  .styled-list li {
-    background: #f1f5f9;
-    padding: 12px 18px;
-    border-radius: 14px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-right: 4px solid var(--primary);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-    margin-top: 25px;
-  }
-
-  .feature {
-    background: white;
-    padding: 30px 25px;
-    border-radius: 22px;
-    text-align: center;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
-    transition: all 0.3s ease;
-  }
-
-  .feature:hover {
-    transform: translateY(-8px);
-    border-color: var(--primary);
-    box-shadow: 0 15px 30px rgba(37, 99, 235, 0.12);
-  }
-
-  .feature .icon {
-    font-size: 2.5rem;
-    margin-bottom: 15px;
-    display: inline-block;
-  }
-
-  .feature h3 {
-    color: #0f172a;
-    font-size: 1.25rem;
-    margin-bottom: 10px;
-    font-weight: 800;
-  }
-
-  .feature p {
-    color: var(--text-muted);
-    font-size: 0.98rem;
-  }
-
-  .highlight {
-    background: linear-gradient(120deg, #dbeafe 0%, #e0f2fe 100%);
-    color: var(--primary-dark);
-    padding: 3px 12px;
-    border-radius: 8px;
-    font-weight: 800;
-  }
-
-  .table-wrapper {
-    overflow-x: auto;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-  }
-
-  table th {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: white;
-    padding: 18px;
-    font-size: 1.15rem;
-  }
-
-  table td {
-    padding: 16px;
-    text-align: center;
-    border-bottom: 1px solid #f1f5f9;
-    font-weight: 600;
-    color: #334155;
-  }
-
-  table tr:hover td {
-    background-color: #f8fafc;
-  }
-
-  .btn {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: white;
-    border: none;
-    padding: 13px 26px;
-    border-radius: 14px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-    margin: 6px;
-  }
-
-  .btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-  }
-
-  .btn-outline {
-    background: white;
-    color: var(--text-main);
-    border: 2px solid #cbd5e1;
-    box-shadow: none;
-  }
-
-  .btn-outline:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: #eff6ff;
-  }
-
-  .block-flow {
-    background: #0f172a;
-    color: white;
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-    margin: 20px 0;
-  }
-
-  .block-step {
-    display: inline-block;
-    background: #1e293b;
-    border: 1px solid #334155;
-    padding: 12px 25px;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-
-  .arrow-down {
-    font-size: 1.8rem;
-    color: var(--accent);
-    margin: 10px 0;
-  }
-
-  #exampleBox {
-    display: none;
-    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-    border: 1px solid #10b981;
-    color: #065f46;
-    padding: 20px;
-    border-radius: 16px;
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-top: 20px;
-    text-align: center;
-    animation: fadeIn 0.4s ease;
-  }
-
-  .project-box {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: white;
-    border-radius: 26px;
-    padding: 40px;
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
-  }
-
-  .project-box h3 {
-    color: #38bdf8;
-    font-size: 1.6rem;
-    margin-bottom: 15px;
-  }
-
-  .project-box p {
-    color: #cbd5e1;
-  }
-
-  .project-box .styled-list li {
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-    border-right-color: #38bdf8;
-  }
-
-  #result {
-    margin-top: 20px;
-    font-size: 1.2rem;
-    font-weight: 800;
-    padding: 15px;
-    border-radius: 12px;
-    display: none;
-  }
-
-  footer {
-    background: #020617;
-    color: #94a3b8;
-    text-align: center;
-    padding: 40px 20px;
-    margin-top: 60px;
-    border-top: 1px solid #1e293b;
-  }
-
-  footer strong {
-    color: white;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+ 
+:root{
+--primary:#2563eb;
+--secondary:#0f172a;
+--accent:#38bdf8;
+--light:#f8fafc;
+--card:#ffffff;
+--text:#1e293b;
+}
+ 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+scroll-behavior:smooth;
+}
+ 
+body{
+background:#f4f7fb;
+color:var(--text);
+line-height:1.9;
+overflow-x:hidden;
+}
+ 
+header{
+background:linear-gradient(135deg,#0f172a,#1e3a8a);
+color:white;
+text-align:center;
+padding:120px 20px;
+}
+ 
+header h1{
+font-size:clamp(2.5rem,5vw,4rem);
+margin-bottom:20px;
+font-weight:900;
+}
+ 
+header p{
+max-width:800px;
+margin:auto;
+font-size:1.2rem;
+color:#dbeafe;
+}
+ 
+nav{
+position:sticky;
+top:0;
+background:white;
+padding:15px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+z-index:1000;
+}
+ 
+nav a{
+text-decoration:none;
+padding:10px 18px;
+background:var(--primary);
+color:white;
+border-radius:12px;
+font-weight:bold;
+transition:.3s;
+}
+ 
+nav a:hover{
+background:#1d4ed8;
+transform:translateY(-3px);
+}
+ 
+section{
+max-width:1100px;
+margin:auto;
+padding:80px 20px;
+}
+ 
+.section-title{
+text-align:center;
+font-size:2.2rem;
+margin-bottom:40px;
+color:#1e3a8a;
+font-weight:800;
+}
+ 
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.07);
+margin-bottom:25px;
+}
+ 
+.card p{
+font-size:1.07rem;
+}
+ 
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+ 
+.feature{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.07);
+transition:.3s;
+}
+ 
+.feature:hover{
+transform:translateY(-8px);
+}
+ 
+.feature h3{
+color:var(--primary);
+margin-bottom:10px;
+}
+ 
+.feature span{
+font-size:45px;
+display:block;
+margin-bottom:15px;
+}
+ 
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+overflow:hidden;
+border-radius:15px;
+}
+ 
+th{
+background:#2563eb;
+color:white;
+padding:15px;
+}
+ 
+td{
+background:white;
+padding:15px;
+border:1px solid #eee;
+text-align:center;
+}
+ 
+.highlight{
+color:#2563eb;
+font-weight:bold;
+}
+ 
+.info-box{
+background:#dbeafe;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+ 
+.transition-box{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+}
+ 
+.transition-box h2{
+margin-bottom:15px;
+color:#38bdf8;
+}
+ 
+footer{
+margin-top:60px;
+background:#020617;
+color:white;
+text-align:center;
+padding:35px;
+}
+ 
 </style>
+ 
 </head>
+ 
 <body>
-
+ 
 <header>
-  <span class="badge">الدرس الثاني • البرمجة وتطوير التطبيقات</span>
-  <h1>📱 تطبيقات الهواتف الذكية</h1>
-  <p>
-    دليلك التفاعلي لتطوير التطبيقات الذكية باستخدام منصة <strong>MIT App Inventor</strong> دون الحاجة إلى كتابة أكواد برمجية معقدة.
-  </p>
+ 
+<h1>📱 تطبيقات الهواتف الذكية</h1>
+ 
+<p>
+ 
+التعرف إلى مفهوم تطبيقات الهواتف الذكية وتطوير التطبيقات باستخدام
+MIT App Inventor دون الحاجة إلى كتابة أكواد برمجية معقدة.
+ 
+</p>
+ 
 </header>
-
+ 
 <nav>
-  <a href="#intro">مقدمة</a>
-  <a href="#nocode">بدون كود</a>
-  <a href="#comparison">مقارنة</a>
-  <a href="#appinventor">App Inventor</a>
-  <a href="#designer">Designer</a>
-  <a href="#blocks">Blocks</a>
-  <a href="#project">المشروع العملي</a>
-  <a href="#quiz">اختبر نفسك</a>
+ 
+<a href="#intro">مقدمة</a>
+<a href="#nocode">بدون كود</a>
+<a href="#comparison">مقارنة</a>
+<a href="#appinventor">App Inventor</a>
+<a href="#designer">Designer</a>
+<a href="#blocks">Blocks</a>
+<a href="#project">المشروع</a>
+ 
 </nav>
-
+ 
 <section id="intro">
-  <div class="section-header">
-    <h2 class="section-title">ما هي تطبيقات الهواتف الذكية؟</h2>
-  </div>
-  <div class="card">
-    <p>
-      تطبيقات الهواتف الذكية هي برامج يتم تثبيتها على الهواتف المحمولة لأداء وظائف محددة تساعد المستخدم في حياته اليومية، ومن أبرز الأمثلة عليها:
-    </p>
-    <ul class="styled-list">
-      <li>💬 واتساب للتواصل الفوري</li>
-      <li>▶️ يوتيوب لمشاهدة الفيديوهات</li>
-      <li>🗺️ خرائط جوجل للتنقل</li>
-      <li>✈️ تلغرام للمراسلات السريعة</li>
-    </ul>
-  </div>
-
-  <div class="grid">
-    <div class="feature">
-      <span class="icon">⚡</span>
-      <h3>سهولة الاستخدام</h3>
-      <p>تنفذ المهام اليومية بسرعة وفعالية عالية.</p>
-    </div>
-    <div class="feature">
-      <span class="icon">🌐</span>
-      <h3>التواصل</h3>
-      <p>تساعد على التواصل المستمر مع الآخرين حول العالم.</p>
-    </div>
-    <div class="feature">
-      <span class="icon">🎓</span>
-      <h3>التعليم</h3>
-      <p>توفر الوصول السهل إلى مختلف مصادر التعلم.</p>
-    </div>
-    <div class="feature">
-      <span class="icon">📊</span>
-      <h3>الإنتاجية</h3>
-      <p>تنظم الأعمال والمهام اليومية باحترافية.</p>
-    </div>
-  </div>
+ 
+<h2 class="section-title">
+ما هي تطبيقات الهواتف الذكية؟
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+تطبيقات الهواتف الذكية هي برامج يتم تثبيتها على الأجهزة المحمولة
+لتنفيذ وظائف ومهام مختلفة تساعد المستخدم في حياته اليومية.
+ 
+</p>
+ 
+<br>
+ 
+<p>
+ 
+من أشهر الأمثلة على تطبيقات الهواتف الذكية:
+ 
+</p>
+ 
+<br>
+ 
+<ul>
+ 
+<li>WhatsApp للتواصل.</li>
+<li>YouTube لمشاهدة الفيديوهات.</li>
+<li>Google Maps للتنقل.</li>
+<li>Telegram للمراسلة الفورية.</li>
+ 
+</ul>
+ 
+</div>
+ 
+<div class="grid">
+ 
+<div class="feature">
+<span>📱</span>
+<h3>سهولة الاستخدام</h3>
+<p>تنفيذ المهام بسرعة وسهولة.</p>
+</div>
+ 
+<div class="feature">
+<span>🌍</span>
+<h3>التواصل</h3>
+<p>التواصل مع الآخرين في أي مكان.</p>
+</div>
+ 
+<div class="feature">
+<span>🎓</span>
+<h3>التعليم</h3>
+<p>الوصول إلى مصادر التعلم المختلفة.</p>
+</div>
+ 
+<div class="feature">
+<span>📊</span>
+<h3>الإنتاجية</h3>
+<p>تنظيم المهام والأعمال اليومية.</p>
+</div>
+ 
+</div>
+ 
 </section>
-
+ 
 <section id="nocode">
-  <div class="section-header">
-    <h2 class="section-title">تطوير التطبيقات دون كتابة كود برمجي</h2>
-  </div>
-  <div class="card">
-    <p>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تطبيقات الهواتف الذكية | MIT App Inventor</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-  :root {
-    --primary: #3b82f6;
-    --primary-dark: #1d4ed8;
-    --accent: #06b6d4;
-    --card-bg: #ffffff;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --bg-light: #f8fafc;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Cairo', sans-serif;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background-color: var(--bg-light);
-    color: var(--text-main);
-    line-height: 1.8;
-    overflow-x: hidden;
-  }
-
-  header {
-    background: radial-gradient(circle at top right, #1e3a8a, #0f172a 60%, #020617);
-    color: white;
-    text-align: center;
-    padding: 110px 20px 90px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  header::before {
-    content: "";
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 70%);
-    top: -100px;
-    left: -100px;
-    border-radius: 50%;
-  }
-
-  .badge {
-    display: inline-block;
-    background: rgba(59, 130, 246, 0.2);
-    border: 1px solid rgba(59, 130, 246, 0.5);
-    color: #93c5fd;
-    padding: 6px 18px;
-    border-radius: 50px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    backdrop-filter: blur(10px);
-  }
-
-  header h1 {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    font-weight: 900;
-    margin-bottom: 18px;
-    background: linear-gradient(to left, #ffffff, #93c5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  header p {
-    font-size: 1.15rem;
-    max-width: 750px;
-    margin: auto;
-    color: #cbd5e1;
-  }
-
-  nav {
-    position: sticky;
-    top: 15px;
-    max-width: 1050px;
-    margin: -30px auto 20px;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    padding: 12px 20px;
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    z-index: 1000;
-  }
-
-  nav a {
-    text-decoration: none;
-    color: var(--text-main);
-    padding: 8px 16px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-  }
-
-  nav a:hover {
-    background: var(--primary);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-  }
-
-  section {
-    max-width: 1100px;
-    margin: auto;
-    padding: 75px 20px;
-    scroll-margin-top: 85px;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 45px;
-  }
-
-  .section-title {
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: #0f172a;
-    position: relative;
-    display: inline-block;
-    padding-bottom: 12px;
-  }
-
-  .section-title::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    right: 25%;
-    width: 50%;
-    height: 4px;
-    background: linear-gradient(to left, var(--primary), var(--accent));
-    border-radius: 4px;
-  }
-
-  .card {
-    background: var(--card-bg);
-    padding: 35px;
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-    border: 1px solid #e2e8f0;
-    margin-bottom: 25px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .card:hover {
-    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-  }
-
-  .card p {
-    font-size: 1.1rem;
-    color: #334155;
-  }
-
-  .styled-list {
-    list-style: none;
-    margin-top: 15px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-  }
-
-  .styled-list li {
-    background: #f1f5f9;
-    padding: 12px 18px;
-    border-radius: 14px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-right: 4px solid var(--primary);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-    margin-top: 25px;
-  }
-
-  .feature {
-    background: white;
-    padding: 30px 25px;
-    border-radius: 22px;
-    text-align: center;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
-    transition: all 0.3s ease;
-  }
-
-  .feature:hover {
-    transform: translateY(-8px);
-    border-color: var(--primary);
-    box-shadow: 0 15px 30px rgba(37, 99, 235, 0.12);
-  }
-
-  .feature .icon {
-    font-size: 2.5rem;
-    margin-bottom: 15px;
-    display: inline-block;
-  }
-
-  .feature h3 {
-    color: #0f172a;
-    font-size: 1.25rem;
-    margin-bottom: 10px;
-    font-weight: 800;
-  }
-
-  .feature p {
-    color: var(--text-muted);
-    font-size: 0.98rem;
-  }
-
-  .highlight {
-    background: linear-gradient(120deg, #dbeafe 0%, #e0f2fe 100%);
-    color: var(--primary-dark);
-    padding: 3px 12px;
-    border-radius: 8px;
-    font-weight: 800;
-  }
-
-  .table-wrapper {
-    overflow-x: auto;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-  }
-
-  table th {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: white;
-    padding: 18px;
-    font-size: 1.15rem;
-  }
-
-  table td {
-    padding: 16px;
-    text-align: center;
-    border-bottom: 1px solid #f1f5f9;
-    font-weight: 600;
-    color: #334155;
-  }
-
-  table tr:hover td {
-    background-color: #f8fafc;
-  }
-
-  .btn {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: white;
-    border: none;
-    padding: 13px 26px;
-    border-radius: 14px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-    margin: 6px;
-  }
-
-  .btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
-  }
-
-  .btn-outline {
-    background: white;
-    color: var(--text-main);
-    border: 2px solid #cbd5e1;
-    box-shadow: none;
-  }
-
-  .btn-outline:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: #eff6ff;
-  }
-
-  .block-flow {
-    background: #0f172a;
-    color: white;
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-    margin: 20px 0;
-  }
-
-  .block-step {
-    display: inline-block;
-    background: #1e293b;
-    border: 1px solid #334155;
-    padding: 12px 25px;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-
-  .arrow-down {
-    font-size: 1.8rem;
-    color: var(--accent);
-    margin: 10px 0;
-  }
-
-  #exampleBox {
-    display: none;
-    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-    border: 1px solid #10b981;
-    color: #065f46;
-    padding: 20px;
-    border-radius: 16px;
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-top: 20px;
-    text-align: center;
-    animation: fadeIn 0.4s ease;
-  }
-
-  .project-box {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: white;
-    border-radius: 26px;
-    padding: 40px;
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
-  }
-
-  .project-box h3 {
-    color: #38bdf8;
-    font-size: 1.6rem;
-    margin-bottom: 15px;
-  }
-
-  .project-box p {
-    color: #cbd5e1;
-  }
-
-  .project-box .styled-list li {
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-    border-right-color: #38bdf8;
-  }
-
-  #result {
-    margin-top: 20px;
-    font-size: 1.2rem;
-    font-weight: 800;
-    padding: 15px;
-    border-radius: 12px;
-    display: none;
-  }
-
-  footer {
-    background: #020617;
-    color: #94a3b8;
-    text-align: center;
-    padding: 40px 20px;
-    margin-top: 60px;
-    border-top: 1px solid #1e293b;
-  }
-
-  footer strong {
-    color: white;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <span class="badge">الدرس الثاني • البرمجة وتطوير التطبيقات</span>
-  <h1>📱 تطبيقات الهواتف الذكية</h1>
-  <p>
-    دليلك التفاعلي لتطوير التطبيقات الذكية باستخدام منصة <strong>MIT App Inventor</strong> دون الحاجة إلى كتابة أكواد برمجية معقدة.
-  </p>
-</header>
-
-<nav>
-  <a href="#intro">مقدمة</a>
-  <a href="#nocode">بدون كود</a>
-  <a href="#comparison">مقارنة</a>
-  <a href="#appinventor">App Inventor</a>
-  <a href="#designer">Designer</a>
-  <a href="#blocks">Blocks</a>
-  <a href="#project">المشروع العملي</a>
-  <a href="#quiz">اختبر نفسك</a>
-</nav>
-
-<section id="intro">
-  <div class="section-header">
-    <h2 class="section-title">ما هي تطبيقات الهواتف الذكية؟</h2>
-  </div>
-  <div class="card">
-    <p>
-      تطبيقات الهواتف الذكية هي برامج يتم تثبيتها على الهواتف المحمولة لأداء وظائف محددة تساعد المستخدم في حياته اليومية، ومن أبرز الأمثلة عليها:
-    </p>
-    <ul class="styled-list">
-      <li>💬 واتساب للتواصل الفوري</li>
-      <li>▶️ يوتيوب لمشاهدة الفيديوهات</li>
-      <li>🗺️ خرائط جوجل للتنقل</li>
-      <li>✈️ تلغرام للمراسلات السريعة</li>
-    </ul>
-  </div>
-
-  <div class="grid">
-    <div class="feature">
-      <span class="icon">⚡</span>
-      <h3>سهولة الاستخدام</h3>
-      <p>تنفذ المهام اليومية بسرعة وفعالية عالية.</p>
-    </div>
-    <div class="feature">
-      <span class="icon">🌐</span>
-      <h3>التواصل</h3>
-      <p>تساعد على التواصل المستمر مع الآخرين حول العالم.</p>
-    </div>
-    <div class="feature">
-      <span class="icon">🎓</span>
-      <h3>التعليم</h3>
-      <p>توفر الوصول السهل إلى مختلف مصادر التعلم.</p>
-    </div>
-    <div class="feature">
-      <span class="icon">📊</span>
-      <h3>الإنتاجية</h3>
-      <p>تنظم الأعمال والمهام اليومية باحترافية.</p>
-    </div>
-  </div>
+ 
+<h2 class="section-title">
+تطوير التطبيقات دون كتابة كود برمجي
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+في الماضي كان إنشاء التطبيقات يتطلب تعلم لغات برمجة معقدة
+مثل Java و Kotlin وكتابة آلاف الأسطر البرمجية.
+ 
+</p>
+ 
+<br>
+ 
+<p>
+ 
+أما اليوم فقد ظهرت أدوات ومنصات تسمح بإنشاء التطبيقات
+باستخدام السحب والإفلات واللبنات البرمجية الجاهزة
+بدون الحاجة إلى كتابة كود برمجي معقد.
+ 
+</p>
+ 
+<br>
+ 
+<div class="info-box">
+ 
+<strong>الفكرة الأساسية:</strong>
+ 
+البرمجة المرئية تعني إنشاء البرامج باستخدام اللبنات البرمجية
+بدل كتابة الأوامر النصية التقليدية.
+ 
+</div>
+ 
+</div>
+ 
 </section>
-
-<section id="nocode">
-  <div class="section-header">
-    <h2 class="section-title">تطوير التطبيقات دون كتابة كود برمجي</h2>
-  </div>
-  <div class="card">
-    <p>
+ 
+<section id="comparison">
+ 
+<h2 class="section-title">
+مقارنة بين Scratch و App Inventor
+</h2>
+ 
+<div class="card">
+ 
+<table>
+ 
+<tr>
+<th>Scratch</th>
+<th>App Inventor</th>
+</tr>
+ 
+<tr>
+<td>تصميم ألعاب وقصص</td>
+<td>تصميم تطبيقات للهواتف</td>
+</tr>
+ 
+<tr>
+<td>بيئة تعليمية</td>
+<td>بيئة تطوير تطبيقات</td>
+</tr>
+ 
+<tr>
+<td>يعمل على الحاسوب</td>
+<td>موجه للهواتف الذكية</td>
+</tr>
+ 
+<tr>
+<td>يعتمد على اللبنات</td>
+<td>يعتمد على اللبنات</td>
+</tr>
+ 
+</table>
+ 
+</div>
+ 
+</section>
+ 
+<section id="appinventor">
+ 
+<h2 class="section-title">
+MIT App Inventor
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+يعد App Inventor منصة مجانية طوّرها معهد
+MIT وتُستخدم لإنشاء تطبيقات الهواتف الذكية
+بسهولة باستخدام اللبنات البرمجية.
+ 
+</p>
+ 
+</div>
+ 
+<div class="grid">
+ 
+<div class="feature">
+<span>💡</span>
+<h3>سهل التعلم</h3>
+<p>مناسب للطلاب والمبتدئين.</p>
+</div>
+ 
+<div class="feature">
+<span>🆓</span>
+<h3>مجاني</h3>
+<p>لا يحتاج إلى اشتراك مدفوع.</p>
+</div>
+ 
+<div class="feature">
+<span>🧩</span>
+<h3>برمجة مرئية</h3>
+<p>يعتمد على اللبنات البرمجية.</p>
+</div>
+ 
+<div class="feature">
+<span>📱</span>
+<h3>تطوير التطبيقات</h3>
+<p>إنشاء تطبيقات أندرويد بسهولة.</p>
+</div>
+ 
+</div>
+ 
+</section>
+<section id="designer">
+ 
+<h2 class="section-title">
+واجهة التصميم Designer
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+واجهة Designer هي الواجهة المسؤولة عن تصميم شكل التطبيق.
+ 
+من خلالها يمكن إضافة العناصر المختلفة إلى واجهة التطبيق
+وتعديل خصائصها بسهولة.
+ 
+</p>
+ 
+</div>
+ 
+<div class="grid">
+ 
+<div class="feature">
+<span>🧰</span>
+<h3>Palette</h3>
+<p>
+تحتوي جميع الأدوات والعناصر التي يمكن إضافتها للتطبيق.
+</p>
+</div>
+ 
+<div class="feature">
+<span>🖥️</span>
+<h3>Viewer</h3>
+<p>
+منطقة المعاينة التي يظهر فيها شكل التطبيق أثناء التصميم.
+</p>
+</div>
+ 
+<div class="feature">
+<span>📋</span>
+<h3>Components</h3>
+<p>
+تعرض جميع العناصر المستخدمة داخل التطبيق.
+</p>
+</div>
+ 
+<div class="feature">
+<span>⚙️</span>
+<h3>Properties</h3>
+<p>
+تستخدم لتعديل خصائص العنصر مثل اللون والحجم والنص.
+</p>
+</div>
+ 
+</div>
+ 
+<div class="info-box">
+ 
+<strong>مهم:</strong>
+ 
+واجهة Designer مسؤولة عن شكل التطبيق فقط،
+أما تشغيله وبرمجته فيتم من خلال واجهة Blocks.
+ 
+</div>
+ 
+</section>
+ 
+<section id="blocks">
+ 
+<h2 class="section-title">
+واجهة البرمجة Blocks
+</h2>
+ 
+<div class="card">
+ 
+<p>
+ 
+تُستخدم واجهة Blocks لإضافة الأوامر والتعليمات البرمجية
+التي تجعل التطبيق يؤدي وظائف معينة عند تفاعل المستخدم معه.
+ 
+</p>
+ 
+<br>
+ 
+<p>
+ 
+تتميز هذه الواجهة بأنها تعتمد على اللبنات البرمجية الجاهزة
+بدلاً من كتابة الأكواد البرمجية المعقدة.
+ 
+</p>
+ 
+</div>
+ 
+<div class="card">
+ 
+<div style="text-align:center;">
+ 
+<h3>مثال على حدث برمجي</h3>
+ 
+<br>
+ 
+<div style="background:#dbeafe;padding:15px;border-radius:15px;">
+عند الضغط على زر
+</div>
+ 
+<br>
+ 
+⬇️
+ 
+<br>
+ 
+<div style="background:#dcfce7;padding:15px;border-radius:15px;">
+إظهار صورة المدينة
+</div>
+ 
+</div>
+ 
+</div>
+ 
+<div class="info-box">
+ 
+<strong>الحدث Event:</strong>
+ 
+هو أي إجراء يحدث داخل التطبيق مثل الضغط على زر
+أو لمس صورة أو تشغيل التطبيق.
+ 
+</div>
+ 
+</section>
+ 
+<section id="project">
+ 
+<h2 class="section-title">
+العناصر المستخدمة في المشروع العملي
+</h2>
+ 
+<div class="grid">
+ 
+<div class="feature">
+<span>🎨</span>
+<h3>Canvas</h3>
+<p>
+مساحة الرسم التي يتم وضع العناصر الرسومية بداخلها.
+</p>
+</div>
+ 
+<div class="feature">
+<span>⚽</span>
+<h3>Ball</h3>
+<p>
+عنصر يمثل كرة يمكن التحكم بحركتها داخل التطبيق.
+</p>
+</div>
+ 
+<div class="feature">
+<span>🖼️</span>
+<h3>ImageSprite</h3>
+<p>
+صورة يمكن تحريكها أو التحكم فيها داخل مساحة الرسم.
+</p>
+</div>
+ 
+<div class="feature">
+<span>🚀</span>
+<h3>Initialize</h3>
+<p>
+حدث يتم تنفيذه عند تشغيل التطبيق لأول مرة.
+</p>
+</div>
+ 
+</div>
+ 
+<div class="card">
+ 
+<h3 style="color:#2563eb;">
+مشروع المدن الفلسطينية وأهم الآثار فيها
+</h3>
+ 
+<br>
+ 
+<p>
+ 
+في النشاط العملي يتم إنشاء تطبيق يعرض المدن الفلسطينية
+وصوراً أو معلومات مرتبطة بها باستخدام برنامج App Inventor.
+ 
+</p>
+ 
+<br>
+ 
+<p>
+ 
+يعتمد المشروع على تصميم الواجهة في Designer
+ثم إضافة التفاعلات البرمجية في Blocks.
+ 
+</p>
+ 
+</div>
+ 
+</section>
+ 
+<section>
+ 
+<div class="transition-box">
+ 
+<h2>
+💻 التطبيق العملي
+</h2>
+ 
+<p>
+ 
+الآن بعد أن تعرفنا على مفهوم تطبيقات الهواتف الذكية،
+وتطوير التطبيقات دون كتابة كود،
+وبرنامج MIT App Inventor،
+وواجهتي Designer و Blocks،
+ 
+سننتقل إلى التطبيق العملي داخل البرنامج
+لإنشاء المشروع خطوة بخطوة.
+ 
+</p>
+ 
+</div>
+ 
+</section>
+ 
+<footer>
+ 
+<h3>
+تطبيقات الهواتف الذكية
+</h3>
+ 
+<p>
+ 
+MIT App Inventor | الدرس الثاني
+ 
+</p>
+ 
+</footer>
+ 
+</body>
+</html>
