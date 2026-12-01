@@ -32,7 +32,6 @@
     overflow-x: hidden;
   }
 
-  /* الهيدر الفخم */
   header {
     background: radial-gradient(circle at top right, #1e3a8a, #0f172a 60%, #020617);
     color: white;
@@ -82,13 +81,12 @@
     color: #cbd5e1;
   }
 
-  /* شريط التنقل الزجاجي */
   nav {
     position: sticky;
     top: 15px;
     max-width: 1050px;
     margin: -30px auto 20px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     padding: 12px 20px;
@@ -119,11 +117,11 @@
     box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
   }
 
-  /* الأقسام */
   section {
     max-width: 1100px;
     margin: auto;
-    padding: 65px 20px;
+    padding: 75px 20px;
+    scroll-margin-top: 85px;
   }
 
   .section-header {
@@ -151,7 +149,6 @@
     border-radius: 4px;
   }
 
-  /* البطاقات */
   .card {
     background: var(--card-bg);
     padding: 35px;
@@ -171,7 +168,6 @@
     color: #334155;
   }
 
-  /* القوائم الأنيقة */
   .styled-list {
     list-style: none;
     margin-top: 15px;
@@ -191,7 +187,6 @@
     border-right: 4px solid var(--primary);
   }
 
-  /* الشبكة */
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -241,7 +236,6 @@
     font-weight: 800;
   }
 
-  /* الجدول الفخم */
   .table-wrapper {
     overflow-x: auto;
     border-radius: 20px;
@@ -273,7 +267,6 @@
     background-color: #f8fafc;
   }
 
-  /* الأزرار العصرية */
   .btn {
     background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: white;
@@ -306,7 +299,6 @@
     background: #eff6ff;
   }
 
-  /* محاكاة البلوكات */
   .block-flow {
     background: #0f172a;
     color: white;
@@ -346,7 +338,6 @@
     animation: fadeIn 0.4s ease;
   }
 
-  /* قسم المشروع */
   .project-box {
     background: linear-gradient(135deg, #0f172a, #1e293b);
     color: white;
@@ -371,7 +362,6 @@
     border-right-color: #38bdf8;
   }
 
-  /* نتيجة الاختبار */
   #result {
     margin-top: 20px;
     font-size: 1.2rem;
@@ -461,3 +451,9 @@
   </div>
 </section>
 
+<section id="nocode">
+  <div class="section-header">
+    <h2 class="section-title">تطوير التطبيقات دون كتابة كود برمجي</h2>
+  </div>
+  <div class="card">
+    <p>
